@@ -6,8 +6,9 @@ CREATE TABLE equipos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL,
     ubicacion VARCHAR(100),
-    temp_min DECIMAL(5,2) NOT NULL
-    temp_max DECIMAL(5,2) NOT NULL
+    temp_min DECIMAL(5,2) NOT NULL,
+    temp_max DECIMAL(5,2) NOT NULL,
+    activo TINYINT(1) NOT NULL DEFAULT 1
 );
 
 CREATE TABLE registros_temperatura (
