@@ -92,3 +92,5 @@ appcc/
 ## Autora
 
 [GitHub](https://github.com/martha-br)
+
+[def]: docs/img/modelo_datos.png
