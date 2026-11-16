@@ -18,3 +18,7 @@ INSERT INTO registros_temperatura (equipo_id, temperatura, fecha_hora, operario,
 (3,   5.90, '2026-11-11 09:10:00', 'Marta', 'Producto recién introducido. Se vigila la evolución.'),
 (3,   4.00, '2026-11-12 09:00:00', 'Luis',  NULL),
 (3,   3.80, '2026-11-13 09:00:00', 'Marta', NULL);
+
+UPDATE registros_temperatura r
+INNER JOIN equipos e ON e.id = r.equipo_id
+SET r.fuera_de_rango = IF(r.temperatura < e.temp_min OR r.temperatura > e.temp_max, 1, 0);

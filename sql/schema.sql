@@ -14,6 +14,7 @@ CREATE TABLE registros_temperatura (
     id INT AUTO_INCREMENT PRIMARY KEY,
     equipo_id INT NOT NULL,
     temperatura DECIMAL(5,2) NOT NULL,
+    fuera_de_rango TINYINT(1) NOT NULL DEFAUTL 0,
     fecha_hora DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     operario VARCHAR(100) NOT NULL,
     observaciones VARCHAR(400),
