@@ -10,6 +10,8 @@ Aplicación web para el **registro digital de temperaturas** de equipos de frío
 - Detección automática de lecturas fuera de rango, con observación obligatoria en ese caso.
 - Listado de registros con filtros por equipo, fechas y "solo fuera de rango".
 - Protección del historial: no se puede eliminar un equipo que tenga registros asociados.
+- Guardar el estado "fuera de rango" en el momento del registro, para conservar el histórico aunque cambien los límites.
+- Desactivar equipos en lugar de eliminarlos.
 
 ## Tecnologías
 
@@ -30,12 +32,14 @@ erDiagram
         varchar ubicacion
         decimal temp_min
         decimal temp_max
+        tinyint activo
     }
 
     REGISTROS_TEMPERATURA {
         int id PK
         int equipo_id FK
         decimal temperatura
+        tinyint fuera_de_rango
         datetime fecha_hora
         varchar operario
         varchar observaciones
@@ -84,8 +88,6 @@ appcc/
 
 ## Posibles mejoras
 
-- Guardar el estado "fuera de rango" en el momento del registro, para conservar el histórico aunque cambien los límites.
-- Desactivar equipos en lugar de eliminarlos.
 - Autenticación de usuarios y roles.
 - Exportación de registros a PDF o Excel.
 
