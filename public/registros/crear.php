@@ -1,7 +1,7 @@
 <?php
 require __DIR__ . '/../../config/db.php';
 
-$equipos = $pdo->query('SELECT id, nombre, temp_min, temp_max FROM equipos ORDER BY nombre')->fetchAll();
+$equipos = $pdo->query('SELECT id, nombre, temp_min, temp_max FROM equipos WHERE activo = 1 ORDER BY nombre')->fetchAll();
 
 $errores       = [];
 $equipo_id     = '';
@@ -23,11 +23,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$id) {
         $errores[] = 'Selecciona un equipo.';
     } else {
-        $stmt = $pdo->prepare('SELECT id, temp_min, temp_max FROM equipos WHERE id = :id');
+        $stmt = $pdo->prepare('SELECT id, temp_min, temp_max FROM equipos WHERE id = :id AND activo = 1');
         $stmt->execute([':id' => $id]);
         $equipo = $stmt->fetch();
         if (!$equipo) {
-            $errores[] = 'El equipo seleccionado no existe.';
+            $errores[] = 'El equipo seleccionado no existe o está desactivado.';
         }
     }
 
