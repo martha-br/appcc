@@ -40,13 +40,13 @@ if ($hasta !== '') {
     $params[':hasta']   = $hasta . ' 23:59:59';
 }
 if ($solo_alertas) {
-    $condiciones[] = '(r.temperatura < e.temp_min OR r.temperatura > e.temp_max)';
+    $condiciones[] = 'r.fuera_de_rango = 1';
 }
 
 $where = $condiciones ? 'WHERE ' . implode(' AND ', $condiciones) : '';
 
-$sql = "SELECT r.id, r.temperatura, r.fecha_hora, r.operario, r.observaciones,
-               e.nombre AS equipo, e.temp_min, e.temp_max
+$sql = "SELECT r.id, r.temperatura, r.fuera_de_rango, r.fecha_hora, r.operario, r.observaciones,
+               e.nombre AS equipo
         FROM registros_temperatura r
         INNER JOIN equipos e ON e.id = r.equipo_id
         $where
@@ -131,8 +131,7 @@ require __DIR__ . '/../../includes/header.php';
             <tbody>
                 <?php foreach ($registros as $r): ?>
                     <?php
-                    $fuera = (float)$r['temperatura'] < (float)$r['temp_min']
-                        || (float)$r['temperatura'] > (float)$r['temp_max'];
+                    $fuera = (bool)$r['fuera_de_rango'];
                     ?>
                     <tr class="<?= $fuera ? 'table-danger' : '' ?>">
                         <td><?= date('d/m/Y H:i', strtotime($r['fecha_hora'])) ?></td>

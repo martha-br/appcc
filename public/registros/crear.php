@@ -68,12 +68,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // 6. Guardar
     if (empty($errores)) {
         $stmt = $pdo->prepare(
-            'INSERT INTO registros_temperatura (equipo_id, temperatura, fecha_hora, operario, observaciones)
-             VALUES (:equipo_id, :temperatura, :fecha_hora, :operario, :observaciones)'
+            'INSERT INTO registros_temperatura (equipo_id, temperatura,fuera_de_rango, fecha_hora, operario, observaciones)
+             VALUES (:equipo_id, :temperatura, :fuera_de_rango, :fecha_hora, :operario, :observaciones)'
         );
         $stmt->execute([
             ':equipo_id'     => $equipo['id'],
             ':temperatura'   => $temperatura,
+            ':fuera_de_rango'=> $fuera_de_rango ? 1 : 0,
             ':fecha_hora'    => $fecha->format('Y-m-d H:i:s'),
             ':operario'      => $operario,
             ':observaciones' => $observaciones !== '' ? $observaciones : null,
