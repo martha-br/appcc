@@ -1,10 +1,12 @@
 <?php
 require __DIR__ . '/../../config/db.php';
+require_once __DIR__ . '/../../includes/auth.php';
+requerir_login();
 
 $stmt = $pdo->query(
     'SELECT id, nombre, ubicacion, temp_min, temp_max, activo
-     FROM equipos
-     ORDER BY activo DESC, nombre'
+    FROM equipos
+    ORDER BY activo DESC, nombre'
 );
 $equipos = $stmt->fetchAll();
 

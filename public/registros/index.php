@@ -1,5 +1,7 @@
 <?php
 require __DIR__ . '/../../config/db.php';
+require_once __DIR__ . '/../../includes/auth.php';
+requerir_login();
 
 function fecha_valida(string $fecha): bool
 {
@@ -46,7 +48,7 @@ if ($solo_alertas) {
 $where = $condiciones ? 'WHERE ' . implode(' AND ', $condiciones) : '';
 
 $sql = "SELECT r.id, r.temperatura, r.fuera_de_rango, r.fecha_hora, r.operario, r.observaciones,
-               e.nombre AS equipo
+            e.nombre AS equipo
         FROM registros_temperatura r
         INNER JOIN equipos e ON e.id = r.equipo_id
         $where
