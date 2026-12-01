@@ -12,6 +12,7 @@ Aplicación web para el **registro digital de temperaturas** de equipos de frío
 - Protección del historial: no se puede eliminar un equipo que tenga registros asociados.
 - Guardar el estado "fuera de rango" en el momento del registro, para conservar el histórico aunque cambien los límites.
 - Desactivar equipos en lugar de eliminarlos.
+- Inicio de sesión con contraseñas cifradas (bcrypt) y sesiones seguras.
 
 ## Tecnologías
 
@@ -73,7 +74,8 @@ Requisitos: [XAMPP](https://www.apachefriends.org/) (Apache + MySQL/MariaDB + PH
    1. `sql/schema.sql` (crea la base de datos y las tablas)
    2. `sql/datos_ejemplo.sql` (datos de prueba, opcional)
 4. Copia `config/db.example.php` como `config/db.php` y ajusta usuario y contraseña. En XAMPP por defecto: usuario `root` y contraseña vacía.
-5. Abre `http://localhost/appcc/` en el navegador.
+5. Crea tu primer usuario administrador desde la terminal, en la raíz del proyecto: C:\xampp\php\php.exe scripts\crear_usuario.php
+6. Abre `http://localhost/appcc/` en el navegador e inicia sesión con ese usuario.
 
 ## Estructura del proyecto
 
